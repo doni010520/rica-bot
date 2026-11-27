@@ -44,6 +44,7 @@ import { avaliarSeELead } from '../qualificacao/porta-lead.js'
 import { encerrarComoPerdido, temSinalDeSaida, ricaPrometeuParar, ehBuscaDeEmprego, mensagemDeDespedida } from '../qualificacao/encerrar-lead.js'
 import { whatsappLink } from '../uazapi/normalize-phone.js'
 import { tryResolverPendencia } from '../funil/pendencias.js'
+import { tratarPedidoDeMaterial } from '../funil/material-masterclass.js'
 import { logger, webhookLogger } from '../observability/logger.js'
 import { env } from '../lib/env.js'
 
@@ -264,6 +265,20 @@ export async function handleBufferedMessage(
     })
     return // Rica não responde para candidatos
   }
+
+  // 3.05 Pediu o material da masterclass / calculadora da escala 5x2: o contato
+  //      vai para o André ou a Raquel (um por vez) e a Rica responde texto fixo.
+  const material = await tratarPedidoDeMaterial(
+    deps.pool,
+    phone,
+    crm.contactName || msg.displayName || '',
+    combinedText,
+    async (resposta) => {
+      await sendWhatsAppChunked(phone, resposta, { crmSender: 'rica_ai', dealId: crm.dealId })
+      await saveChatTurn(deps.pool, phone, combinedText, resposta).catch(() => {})
+    },
+  )
+  if (material) return
 
   // 3.1 Lead saindo (recusou, pediu para parar, procura emprego): marca "não
   //     contatar" + perdido AGORA, para a régua não insistir. O filtro por palavras
