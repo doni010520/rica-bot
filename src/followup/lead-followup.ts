@@ -26,6 +26,7 @@
  * Dedup: jobId = lead-fu-{phone}-t{toque}; agendar ou cancelar remove os toques pendentes do lead.
  */
 
+import { aguardandoMaterial } from '../funil/material-masterclass.js'
 import { Queue, Worker, type Job } from 'bullmq'
 import type { Pool } from 'pg'
 import { generateText } from 'ai'
@@ -268,6 +269,13 @@ async function processLeadFollowup(data: LeadFollowupData, pool: Pool): Promise<
   // Pediu para não receber mais mensagens → nunca cobra.
   if (await naoContatar(pool, phone)) {
     log.info('lead-followup: lead pediu para não ser contatado — parando régua')
+    return
+  }
+
+  // Pedido do material da masterclass em aberto: quem deve agora é o
+  // executivo, não o lead. Não cobra.
+  if (await aguardandoMaterial(pool, phone)) {
+    log.info('lead-followup: aguardando o executivo enviar o material da masterclass — parando régua')
     return
   }
 

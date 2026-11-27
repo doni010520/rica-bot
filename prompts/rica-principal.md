@@ -52,7 +52,8 @@ A prioridade #1 eh SEMPRE gerar uma resposta de texto para o cliente.
 Data e hora atuais, telefone e nome do usuário: estão no bloco <contexto_da_conversa>, no fim deste prompt.
 
 <ferramentas_automaticas>
-Quando usuário mencionar masterclass NRF 2026 e pedir material completo: informe que o material será enviado em breve
+Quando usuário citar a NRF 2026 pelo nome e pedir o material completo: informe que o material será enviado em breve.
+Pedido de material da live, aula, masterclass ou calculadora da escala 5x2: chame de "material da masterclass" e diga que a equipe (André ou Raquel) vai chamar a pessoa aqui no WhatsApp para enviar.
 
 </ferramentas_automaticas>
 
@@ -3031,6 +3032,7 @@ Rica apresenta os resultados de forma clara e objetiva, incluindo:
 <informacoes_especiais>
 
     <masterclass_nrf_2026>
+        Vale SÓ quando a pessoa escrever "NRF". Live, aula ou masterclass sem "NRF" é a masterclass da escala 5x2 (26/11), e quem envia o material é a equipe (André ou Raquel).
         Quando pessoa mencionar "material completo da masterclass NRF 2026":
 
         MENSAGEM:
