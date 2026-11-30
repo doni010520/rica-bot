@@ -135,6 +135,8 @@ const TEAM_PHONE_KEYS = new Set(
     ...Object.values(EXECUTIVES).map((e) => e.phoneFormatted),
     ...env.TEAM_PHONES.split(',').map((s) => s.trim()),
     env.APPROVAL_FORWARD_PHONE,
+    // Raquel divide a Mentoria mas não está em EXECUTIVES (entra pelo env).
+    env.EXEC_RAQUEL_PHONE ?? '',
     // Suporte da Jornada e destinatários do painel (Jéssica, Hugo, Isabell).
     ...parseContatos(env.JDL_ACESSO_CONTATOS).map((c) => c.phone),
     ...parseContatos(env.JDL_REEMBOLSO_CONTATOS).map((c) => c.phone),
