@@ -30,11 +30,17 @@ function semAcento(s: string): string {
 const PEDIDO = /\b(material|materiais|apostila|slides?|conteudo|gravacao|gravada|link da aula|planilha|calculadora|arquivo|pdf)\b/
 const CONTEXTO = /\b(live|masterclass|master class|master|aula|treinamento|palestra|webinar|encontro|zoom|escala|5 ?x ?2|calculadora)\b/
 
-const COBRANCA = /\b(material|materiais|apostila|slides?|gravacao|calculadora|planilha|pdf|receb\w*|chegou|cade|enviaram|mandaram)\b/
+// Cobrança = sinal de "não recebi / cadê". Só citar a planilha ou a calculadora
+// NÃO é cobrança: em 30/11 a lead mandou o print da planilha (descrição da imagem
+// cheia de "planilha") e a Rica avisou a Raquel de "cobrança" 1 min depois.
+const COBRANCA = /\b(receb\w*|chegou|cade|enviaram|mandaram|enviou|mandou|aguardando|esperando)\b|ainda nao/
+const MIDIA = /^\s*\[(imagem|audio|video|documento|figurinha|sticker)\]/
 
-/** Lead que JÁ pediu: basta falar do material ou de não ter recebido. */
+/** Lead que JÁ pediu está cobrando (não recebi / cadê)? Mídia descrita não conta. */
 export function cobrouMaterial(texto: string): boolean {
-  return COBRANCA.test(semAcento(texto))
+  const t = semAcento(texto)
+  if (MIDIA.test(t)) return false
+  return COBRANCA.test(t)
 }
 
 /** O lead está pedindo o material da masterclass / a calculadora da escala? */

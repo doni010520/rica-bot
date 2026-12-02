@@ -100,6 +100,13 @@ describe('envia o contato na roda', () => {
     expect(cobrouMaterial('nao recebi ainda o material')).toBe(true)
     expect(cobrouMaterial('ainda não chegou')).toBe(true)
     expect(cobrouMaterial('qual o valor?')).toBe(false)
+    expect(cobrouMaterial('cadê o material?')).toBe(true)
+  })
+
+  it('print da planilha não é cobrança', () => {
+    expect(cobrouMaterial('[Imagem]: A imagem é uma planilha de escala, ainda não preenchida')).toBe(false)
+    expect(cobrouMaterial('montei a planilha aqui, ficou boa')).toBe(false)
+    expect(cobrouMaterial('quero a calculadora')).toBe(false)
   })
 
   it('texto pro lead com André usa "o"', () => {
